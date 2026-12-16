@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>वाढदिवसाच्या हार्दिक शुभेच्छा स्नेहल ❤️</title>
+<title>Happy Birthday Snehal ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
@@ -975,9 +975,9 @@ h1 {
         <span class="dot"></span>
     </div>
     <audio id="bgMusic" src="Alfaaz – Hamza Malik & Zain Zohaib _ Official Lyrics Video _ New Pakistani Song 2026.mp3" loop preload="auto"></audio>
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="गाणे वाजवा">
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="Play music">
         <span class="music-pill-icon" id="musicIcon" aria-hidden="true">🎵</span>
-        <span id="musicLabel">अल्फाज़</span>
+        <span id="musicLabel">Alfaaz</span>
         <span class="eq-bars" aria-hidden="true">
             <span></span><span></span><span></span>
         </span>
@@ -988,65 +988,65 @@ h1 {
     <!-- 1. Welcome -->
     <section class="section" id="welcome">
         <div class="welcome-emoji-wrap">🎂✨</div>
-        <span class="badge">💖 खास वाढदिवस स्पेशल</span>
-        <h1>वाढदिवसाच्या शुभेच्छा, <span class="script-name">स्नेहल</span>!</h1>
+        <span class="badge">💖 Special Birthday Edition</span>
+        <h1>Happy Birthday, <span class="script-name">Snehal</span>!</h1>
         <p class="subtitle">
-            तुझ्यासाठी एक छोटेसे, गोड सरप्राइज बनवले आहे. तुझ्या वाढदिवसाच्या शुभेच्छा उघडायला तयार आहेस का?
+            I made a little interactive surprise just for you. Ready to unwrap your birthday wishes?
         </p>
         <div class="btn-row">
-            <button class="btn btn-primary" onclick="goToStage(1)">हो, नक्कीच! 💖</button>
-            <button class="btn btn-soft" id="shyBtn" onclick="teaseButton()">थांब, मला लाज वाटतेय 🙈</button>
+            <button class="btn btn-primary" onclick="goToStage(1)">YES, Show Me! 💖</button>
+            <button class="btn btn-soft" id="shyBtn" onclick="teaseButton()">Wait, I'm shy 🙈</button>
         </div>
         <p class="tease-note" id="teaseNote"></p>
     </section>
 
     <!-- 2. Gallery -->
     <section class="section hidden" id="gallery">
-        <span class="badge">📸 गोड आठवणी</span>
-        <h1>आपल्या गोड आठवणी</h1>
+        <span class="badge">📸 Sweet Moments</span>
+        <h1>Our Cute Memories</h1>
         <p class="subtitle">
-            तुझ्यासोबतचा प्रत्येक क्षण आणि प्रत्येक हास्य खूप खास आहे. (टीप: फोटो जोडण्यासाठी कोणत्याही फ्रेमवर क्लिक करा!)
+            Every smile and every laugh with you is a favorite memory. (Tip: click any frame to add a photo!)
         </p>
 
         <div class="gallery" id="galleryGrid">
             <div class="polaroid" onclick="pickPhoto(0)">
                 <div class="photo-frame">
-                    <img src="photo1.jpg" alt="आठवण १" onerror="handleImgError(this, 1)">
+                    <img src="photo1.jpg" alt="Memory 1" onerror="handleImgError(this, 1)">
                 </div>
-                <div class="polaroid-caption">सर्वात गोड हास्य 💕</div>
+                <div class="polaroid-caption">Cutest Smile 💕</div>
             </div>
             <div class="polaroid" onclick="pickPhoto(1)">
                 <div class="photo-frame">
-                    <img src="photo2.jpg" alt="आठवण २" onerror="handleImgError(this, 2)">
+                    <img src="photo2.jpg" alt="Memory 2" onerror="handleImgError(this, 2)">
                 </div>
-                <div class="polaroid-caption">मस्त गप्पा आणि हास्य ✨</div>
+                <div class="polaroid-caption">Best Laughs ✨</div>
             </div>
             <div class="polaroid" onclick="pickPhoto(2)">
                 <div class="photo-frame">
-                    <img src="photo3.jpg" alt="आठवण ३" onerror="handleImgError(this, 3)">
+                    <img src="photo3.jpg" alt="Memory 3" onerror="handleImgError(this, 3)">
                 </div>
-                <div class="polaroid-caption">खरी खुशी 🌸</div>
+                <div class="polaroid-caption">Pure Sunshine 🌸</div>
             </div>
             <div class="polaroid" onclick="pickPhoto(3)">
                 <div class="photo-frame">
-                    <img src="photo4.jpg" alt="आठवण ४" onerror="handleImgError(this, 4)">
+                    <img src="photo4.jpg" alt="Memory 4" onerror="handleImgError(this, 4)">
                 </div>
-                <div class="polaroid-caption">नेहमीच आवडती 💖</div>
+                <div class="polaroid-caption">Forever Favorite 💖</div>
             </div>
         </div>
 
         <input type="file" id="photoPicker" accept="image/*" class="hidden">
 
         <div class="btn-row">
-            <button class="btn btn-primary" onclick="goToStage(2)">पुढचे सरप्राइज 🎈</button>
+            <button class="btn btn-primary" onclick="goToStage(2)">Next Surprise 🎈</button>
         </div>
     </section>
 
     <!-- 3. Balloons -->
     <section class="section hidden" id="balloonsSection">
-        <span class="badge">🎈 छोटासा खेळ</span>
-        <h1>सर्व ४ फुगे फोड!</h1>
-        <p class="subtitle">तुझा खास वाढदिवसाचा मेसेज पाहण्यासाठी प्रत्येक फुग्यावर टॅप कर.</p>
+        <span class="badge">🎈 Mini Game</span>
+        <h1>Pop All 4 Balloons!</h1>
+        <p class="subtitle">Tap each floating balloon to reveal your secret birthday message.</p>
 
         <div class="balloon-arena" id="balloonArena"></div>
         <div class="revealed-words" id="revealedWords"></div>
@@ -1054,11 +1054,11 @@ h1 {
 
     <!-- 4. Cake -->
     <section class="section hidden" id="cakeSection">
-        <span class="badge">🕯️ एक इच्छा माग</span>
-        <h1>मेणबत्ती विझव!</h1>
-        <p class="subtitle">डोळे मिटून एक गोड इच्छा माग आणि केकवर टॅप कर.</p>
+        <span class="badge">🕯️ Make a Wish</span>
+        <h1>Blow Out the Candle!</h1>
+        <p class="subtitle">Close your eyes, make a sweet birthday wish, and tap the cake.</p>
 
-        <div class="cake-stage" onclick="blowCandle()" role="button" tabindex="0" aria-label="वाढदिवसाचा केक">
+        <div class="cake-stage" onclick="blowCandle()" role="button" tabindex="0" aria-label="Birthday cake">
             <div class="cake-wrap">
                 <div class="candle">
                     <div class="flame" id="candleFlame"></div>
@@ -1070,38 +1070,38 @@ h1 {
             </div>
         </div>
 
-        <button class="btn btn-primary" onclick="blowCandle()">इच्छा माग आणि फुंकर मार 🌬️✨</button>
+        <button class="btn btn-primary" onclick="blowCandle()">Make a Wish & Blow 🌬️✨</button>
     </section>
 
     <!-- 5. Gift Box Unwrap -->
     <section class="section hidden" id="giftSection">
-        <span class="badge">🎁 खास भेट</span>
-        <h1>तुझी भेट उघडण्यासाठी टॅप कर!</h1>
-        <p class="subtitle">आत फक्त तुझ्यासाठी एक गोड वाढदिवसाचे पत्र आहे.</p>
+        <span class="badge">🎁 Special Delivery</span>
+        <h1>Tap to Unwrap Your Gift!</h1>
+        <p class="subtitle">There's a sweet birthday letter waiting inside just for you.</p>
 
-        <div class="gift-stage" onclick="tapGift()" role="button" tabindex="0" aria-label="वाढदिवसाची भेट उघडा">
+        <div class="gift-stage" onclick="tapGift()" role="button" tabindex="0" aria-label="Unwrap birthday gift">
             <div class="gift-box-wrap" id="giftBoxWrap">
                 <div class="gift-bow"></div>
                 <div class="gift-lid"></div>
                 <div class="gift-body"></div>
             </div>
-            <p class="gift-tap-hint" id="giftTapHint">उघडण्यासाठी ३ वेळा टॅप कर! (0 / 3) 🎀</p>
+            <p class="gift-tap-hint" id="giftTapHint">Tap 3 times to open! (0 / 3) 🎀</p>
         </div>
     </section>
 
-    <!-- 7. Final Wish -->
+    <!-- 6. Final Wish -->
     <section class="section hidden" id="final">
-        <span class="badge">💌 खूप साऱ्या प्रेमाने</span>
-        <h1>वाढदिवसाच्या शुभेच्छा, <span class="script-name">स्नेहल</span>! 💖</h1>
+        <span class="badge">💌 With All My Love</span>
+        <h1>Happy Birthday, <span class="script-name">Snehal</span>! 💖</h1>
 
         <div class="letter-box">
             <p id="letterText"></p>
         </div>
 
         <div class="btn-row">
-            <button class="btn btn-primary" onclick="pullCuteNote()">एक गोड चिठ्ठी काढ 💌</button>
-            <button class="btn btn-soft" onclick="sendHug()">वाढदिवसाची मिठी पाठव 🤗</button>
-            <button class="btn btn-soft" onclick="replay()">पुन्हा पहा 🔄</button>
+            <button class="btn btn-primary" onclick="pullCuteNote()">Pull a Cute Note 💌</button>
+            <button class="btn btn-soft" onclick="sendHug()">Send Birthday Hug 🤗</button>
+            <button class="btn btn-soft" onclick="replay()">Replay Surprise 🔄</button>
         </div>
         <div class="cute-note-card hidden" id="cuteNoteDisplay"></div>
         <p class="hug-counter" id="hugCounter"></p>
@@ -1109,8 +1109,8 @@ h1 {
 </main>
 
 <div class="mascot-wrap" aria-live="polite">
-    <div class="mascot-bubble" id="mascotBubble">हाय स्नेहल! तुझ्या सरप्राइजसाठी तयार आहेस ना? 💖</div>
-    <button class="mascot-btn" id="mascotBtn" onclick="cheerMascot()" aria-label="गोंडस ससा">🐰</button>
+    <div class="mascot-bubble" id="mascotBubble">Hi Snehal! Ready for your surprise? 💖</div>
+    <button class="mascot-btn" id="mascotBtn" onclick="cheerMascot()" aria-label="Cute bunny mascot">🐰</button>
 </div>
 
 <script>
@@ -1170,9 +1170,9 @@ function goToStage(index) {
 
 function teaseButton() {
     const messages = [
-        "अरे, लाजू नकोस! हे खूप गोड आहे 💕",
-        "प्लीज ना? स्नेहलसाठी खास सरप्राइज आहे! ✨",
-        "ठीक आहे, मीच उघडते मग! 🎀"
+        "Aww, don't be shy! It's super cute 💕",
+        "Pretty please? Snehal deserves a birthday surprise! ✨",
+        "Okay, I'm opening it anyway! 🎀"
     ];
     document.getElementById('teaseNote').textContent = messages[Math.min(shyClicks, messages.length - 1)];
     shyClicks++;
@@ -1189,7 +1189,7 @@ function handleImgError(img, num) {
     ph.className = 'photo-placeholder';
     ph.innerHTML = `
         <span class="ph-icon">${['🥰', '📸', '🌷', '💝'][num - 1]}</span>
-        <span class="ph-hint">photo${num}.jpg जोडण्यासाठी क्लिक करा</span>
+        <span class="ph-hint">Click to add photo${num}.jpg</span>
     `;
     frame.appendChild(ph);
 }
@@ -1223,7 +1223,7 @@ function setupBalloons() {
     arena.innerHTML = '';
     wordsEl.innerHTML = '';
 
-    const words = ['तू', 'खूपच', 'खास', 'आहेस ✨'];
+    const words = ['You', 'Are', 'So', 'Special ✨'];
     const colors = [
         'linear-gradient(135deg, #ff5c93, #ff85b3)',
         'linear-gradient(135deg, #ff9a76, #ffbe76)',
@@ -1300,7 +1300,7 @@ function setupGift() {
     giftTaps = 0;
     const wrap = document.getElementById('giftBoxWrap');
     wrap.classList.remove('opened', 'shake');
-    document.getElementById('giftTapHint').textContent = 'उघडण्यासाठी ३ वेळा टॅप कर! (0 / 3) 🎀';
+    document.getElementById('giftTapHint').textContent = 'Tap 3 times to open! (0 / 3) 🎀';
 }
 
 function tapGift() {
@@ -1316,11 +1316,11 @@ function tapGift() {
     if (giftTaps < 3) {
         document.getElementById('giftTapHint').textContent =
             giftTaps === 1
-                ? 'अरे वा, हलले! पुन्हा टॅप कर! (1 / 3) ✨'
-                : 'जवळपास उघडलेच! अजून एक टॅप! (2 / 3) 💖';
+                ? 'Ooh it moved! Tap again! (1 / 3) ✨'
+                : 'Almost open! One more tap! (2 / 3) 💖';
     } else {
         wrap.classList.add('opened');
-        document.getElementById('giftTapHint').textContent = 'येस्स्!! तुझे पत्र उघडत आहे... 💌';
+        document.getElementById('giftTapHint').textContent = 'Yay!! Opening your letter... 💌';
         const rect = wrap.getBoundingClientRect();
         launchConfetti(120, rect.left + rect.width / 2, rect.top + rect.height / 2);
         setTimeout(() => goToStage(5), 950);
@@ -1329,10 +1329,10 @@ function tapGift() {
 
 // --- Typewriter Reveal for Final Letter ---
 const finalLetterMessage =
-    "तू खरोखरच खूप खास आहेस. आपल्या सुंदर आठवणी, गोड हास्य, " +
-    "मनमोकळी मस्ती आणि तू सर्वांना देत असलेल्या प्रेमाबद्दल खूप खूप धन्यवाद. " +
-    "हे नवे वर्ष तुझ्या आयुष्यात भरपूर आनंद, मोठी स्वप्ने पूर्ण होण्याचे यश, " +
-    "मस्त प्रवास आणि तुझ्या मनासारखे सर्व सुख घेऊन येवो, हीच सदिच्छा! ✨🎉❤️";
+    "You are truly one of a kind. Thank you for all the beautiful memories, " +
+    "warm smiles, endless laughter, and kindness you bring into the world. " +
+    "May this year bring you pure happiness, big dreams coming true, " +
+    "magical adventures, and all the love your heart can hold. ✨🎉❤️";
 
 function startTypewriter() {
     clearTimeout(typewriterTimer);
@@ -1360,12 +1360,12 @@ function startTypewriter() {
 
 // --- Compliments / Reasons Jar ---
 const cuteNotes = [
-    "तुझे एक गोड हास्य कोणाचाही पूर्ण दिवस सुंदर बनवू शकते! 🌸",
-    "तुझे मन खूपच निर्मळ आणि प्रेमळ आहे. 💖",
-    "तुझ्यासोबतचा प्रत्येक क्षण एक खास आठवण बनतो. 📸",
-    "तू साध्या दिवसांनाही सणासारखे आनंदी बनवतेस! ✨",
-    "खरं सांगायचं तर, तुझ्यामुळे हे जग अधिक सुंदर वाटतं! 🎀",
-    "तुला आज आणि नेहमीच जगातील सर्व आनंद मिळो! 🎂"
+    "Your smile can instantly brighten anyone's whole day! 🌸",
+    "You have the warmest, kindest heart ever. 💖",
+    "Every moment with you turns into a favorite memory. 📸",
+    "You make ordinary days feel like a celebration! ✨",
+    "Honestly, the world is way cuter with you in it. 🎀",
+    "You deserve every bit of happiness today and always! 🎂"
 ];
 
 function pullCuteNote() {
@@ -1382,19 +1382,19 @@ function pullCuteNote() {
 
 // --- Cute Corner Mascot ---
 const stageMascotLines = [
-    "हाय स्नेहल! तुझ्या सरप्राइजसाठी तयार आहेस ना? 💖",
-    "वॉव, या गोड आठवणी किती छान आहेत! 📸",
-    "सर्व फुगे फोड! एकही सोडू नकोस! 🎈",
-    "एक मोठी आणि गोड इच्छा माग! 🕯️",
-    "गिफ्टवर टॅप कर! आत काय असेल बरं?! 🎁",
-    "वाढदिवसाच्या खूप शुभेच्छा, स्नेहल!! 🥳💖"
+    "Hi Snehal! Ready for your surprise? 💖",
+    "Aww, look at these cute memories! 📸",
+    "Pop 'em all! Every single one! 🎈",
+    "Make a big, sweet birthday wish! 🕯️",
+    "Tap the gift! What's inside?! 🎁",
+    "Happy Birthday, Snehal!! 🥳💖"
 ];
 
 const mascotCheers = [
-    "येस्स्!! तू खूपच क्यूट आहेस! 🐰✨",
-    "वाढदिवसाच्या शुभेच्छा स्नेहल!! 🎂💖",
-    "सशाकडून खूप साऱ्या गोड मिठ्या! 🤗🎀",
-    "चमचमते तारे आणि खूप आनंद!! 🌟💕"
+    "Yay!! You're the cutest! 🐰✨",
+    "Happy Birthday Snehal!! 🎂💖",
+    "Sending extra bunny hugs! 🤗🎀",
+    "Sparkle sparkle!! 🌟💕"
 ];
 
 function setMascotBubble(text) {
@@ -1422,7 +1422,7 @@ function cheerMascot() {
 function sendHug() {
     hugCount++;
     const counter = document.getElementById('hugCounter');
-    counter.textContent = `💖 स्नेहलला ${hugCount} गोड वाढदिवसाची ${hugCount === 1 ? 'मिठी पाठवली' : 'मिठ्या पाठवल्या'}!`;
+    counter.textContent = `💖 ${hugCount} virtual birthday ${hugCount === 1 ? 'hug' : 'hugs'} sent to Snehal!`;
     launchConfetti(65);
 }
 
