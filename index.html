@@ -124,26 +124,87 @@ body {
 }
 
 .music-btn {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(10px);
-    border: 1.5px solid rgba(255, 179, 205, 0.6);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 232, 244, 0.92));
+    backdrop-filter: blur(12px);
+    border: 2px solid #ffb3cd;
     color: var(--pink-dark);
-    padding: 8px 16px;
+    padding: 7px 16px 7px 10px;
     border-radius: 999px;
     font-family: 'Fredoka', sans-serif;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(255, 92, 147, 0.12);
-    transition: transform 0.2s ease, background 0.2s ease;
+    box-shadow: 0 8px 22px rgba(255, 92, 147, 0.18);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 9px;
 }
 
 .music-btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 12px 26px rgba(255, 92, 147, 0.28);
+}
+
+.music-btn.playing {
+    background: linear-gradient(135deg, #ff5c93, #b983ff);
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(255, 92, 147, 0.38);
+}
+
+.vinyl-disc {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff5c93, #ffb3cd, #b983ff, #ff85b3, #ff5c93);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    flex-shrink: 0;
+}
+
+.vinyl-disc::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
     background: #fff;
+}
+
+.music-btn.playing .vinyl-disc {
+    animation: spinDisc 2.4s linear infinite;
+}
+
+@keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 14px;
+}
+
+.eq-bars span {
+    width: 3px;
+    height: 4px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: height 0.2s ease;
+}
+
+.music-btn.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite alternate; }
+.music-btn.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate; }
+.music-btn.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.75s ease-in-out 0.3s infinite alternate; }
+.music-btn.playing .eq-bars span:nth-child(4) { animation: eqBounce 0.55s ease-in-out 0.1s infinite alternate; }
+
+@keyframes eqBounce {
+    from { height: 4px; }
+    to { height: 14px; }
 }
 
 /* Main Stage */
@@ -979,9 +1040,13 @@ h1 {
         <span class="dot"></span>
         <span class="dot"></span>
     </div>
+    <audio id="bgMusic" src="vaaroon-anand-bhaskar-mirzapur-lyrics_rHjE3Mfp.mp3" loop preload="auto"></audio>
     <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
-        <span id="musicIcon">🎵</span>
-        <span id="musicLabel">Play Song</span>
+        <span class="vinyl-disc" aria-hidden="true"></span>
+        <span id="musicLabel">Play Vaaroon ✨</span>
+        <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+        </span>
     </button>
 </header>
 
@@ -1570,52 +1635,26 @@ function playPopSound() {
 }
 
 function toggleMusic() {
-    const icon = document.getElementById('musicIcon');
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
     const label = document.getElementById('musicLabel');
+
     if (musicPlaying) {
         musicPlaying = false;
-        clearTimeout(musicTimer);
-        icon.textContent = '🎵';
-        label.textContent = 'Play Song';
+        audio.pause();
+        btn.classList.remove('playing');
+        label.textContent = 'Play Vaaroon ✨';
         return;
     }
 
-    musicPlaying = true;
-    icon.textContent = '🎶';
-    label.textContent = 'Pause Song';
-
-    // Happy Birthday melody (Hz, duration in ms)
-    const melody = [
-        [261.63, 280], [261.63, 180], [293.66, 420], [261.63, 420], [349.23, 420], [329.63, 760],
-        [261.63, 280], [261.63, 180], [293.66, 420], [261.63, 420], [392.00, 420], [349.23, 760],
-        [261.63, 280], [261.63, 180], [523.25, 420], [440.00, 420], [349.23, 420], [329.63, 420], [293.66, 700],
-        [466.16, 280], [466.16, 180], [440.00, 420], [349.23, 420], [392.00, 420], [349.23, 850]
-    ];
-
-    let step = 0;
-    function playNextNote() {
-        if (!musicPlaying) return;
-        const [freq, dur] = melody[step];
-        const ctx = getAudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.001, ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur / 1000);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + dur / 1000 + 0.02);
-
-        step = (step + 1) % melody.length;
-        musicTimer = setTimeout(playNextNote, dur + 45);
-    }
-
-    playNextNote();
+    audio.volume = 0.75;
+    audio.play().then(() => {
+        musicPlaying = true;
+        btn.classList.add('playing');
+        label.textContent = 'Vaaroon • Playing';
+    }).catch(() => {
+        label.textContent = 'Tap again to play 🎵';
+    });
 }
 </script>
 </body>
