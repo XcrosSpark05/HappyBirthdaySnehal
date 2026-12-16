@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Snehal ❤️</title>
+<title>वाढदिवसाच्या हार्दिक शुभेच्छा स्नेहल ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -31,7 +31,7 @@
 }
 
 body {
-    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
     background-size: 200% 200%;
     animation: gradientShift 14s ease infinite;
@@ -124,57 +124,67 @@ body {
 }
 
 .music-btn {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 232, 244, 0.92));
+    background: linear-gradient(135deg, #fff, #ffe9f3);
     backdrop-filter: blur(12px);
     border: 2px solid #ffb3cd;
     color: var(--pink-dark);
-    padding: 7px 16px 7px 10px;
+    padding: 5px;
     border-radius: 999px;
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Sans Devanagari', sans-serif;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(255, 92, 147, 0.18);
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
+    box-shadow: 0 8px 20px rgba(255, 92, 147, 0.16);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 0;
 }
 
 .music-btn:hover {
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 12px 26px rgba(255, 92, 147, 0.28);
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 12px 24px rgba(255, 92, 147, 0.25);
 }
 
 .music-btn.playing {
     background: linear-gradient(135deg, #ff5c93, #b983ff);
-    border-color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(255, 255, 255, 0.9);
     color: #fff;
-    box-shadow: 0 10px 26px rgba(255, 92, 147, 0.38);
+    padding: 6px 15px 6px 7px;
+    gap: 8px;
+    box-shadow: 0 10px 26px rgba(255, 92, 147, 0.36);
 }
 
-.vinyl-disc {
-    width: 26px;
-    height: 26px;
+.music-pill-icon {
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background: conic-gradient(from 0deg, #ff5c93, #ffb3cd, #b983ff, #ff85b3, #ff5c93);
+    background: linear-gradient(135deg, #ff5c93, #ff85b3);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    font-size: 14px;
+    box-shadow: 0 3px 8px rgba(255, 92, 147, 0.3);
     flex-shrink: 0;
+    transition: transform 0.25s ease, background 0.25s ease;
 }
 
-.vinyl-disc::after {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #fff;
+.music-btn.playing .music-pill-icon {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: none;
+    font-size: 16px;
+    animation: spinDisc 2.6s linear infinite;
 }
 
-.music-btn.playing .vinyl-disc {
-    animation: spinDisc 2.4s linear infinite;
+#musicLabel {
+    display: none;
+}
+
+.music-btn.playing #musicLabel {
+    display: inline;
 }
 
 @keyframes spinDisc {
@@ -183,10 +193,14 @@ body {
 }
 
 .eq-bars {
-    display: inline-flex;
+    display: none;
     align-items: flex-end;
     gap: 2.5px;
     height: 14px;
+}
+
+.music-btn.playing .eq-bars {
+    display: inline-flex;
 }
 
 .eq-bars span {
@@ -194,13 +208,11 @@ body {
     height: 4px;
     border-radius: 999px;
     background: currentColor;
-    transition: height 0.2s ease;
 }
 
 .music-btn.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite alternate; }
 .music-btn.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate; }
 .music-btn.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.75s ease-in-out 0.3s infinite alternate; }
-.music-btn.playing .eq-bars span:nth-child(4) { animation: eqBounce 0.55s ease-in-out 0.1s infinite alternate; }
 
 @keyframes eqBounce {
     from { height: 4px; }
@@ -849,84 +861,6 @@ h1 {
     min-height: 22px;
 }
 
-/* Wishing Star Sky */
-.wish-sky {
-    position: relative;
-    width: 100%;
-    height: 240px;
-    border-radius: 26px;
-    background: radial-gradient(circle at 50% 25%, #5b3b8c 0%, #2c1e4a 65%, #1d1333 100%);
-    overflow: hidden;
-    margin: 14px 0 22px;
-    cursor: pointer;
-    box-shadow: 0 16px 34px rgba(44, 30, 74, 0.25);
-    border: 2px solid rgba(255, 214, 232, 0.45);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.twinkle-star {
-    position: absolute;
-    color: #fff6cc;
-    font-size: 14px;
-    animation: twinkle 2s ease-in-out infinite alternate;
-    pointer-events: none;
-}
-
-@keyframes twinkle {
-    from { opacity: 0.35; transform: scale(0.8); }
-    to { opacity: 1; transform: scale(1.25); }
-}
-
-.shooting-star {
-    position: absolute;
-    left: 12%;
-    bottom: 22%;
-    font-size: 32px;
-    pointer-events: none;
-    filter: drop-shadow(0 0 14px #ffd166);
-    animation: shootAcross 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.shooting-star::after {
-    content: "";
-    position: absolute;
-    right: 26px;
-    top: 50%;
-    width: 90px;
-    height: 4px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, rgba(255, 209, 102, 0), rgba(255, 240, 179, 0.95));
-    transform: translateY(-50%) rotate(22deg);
-    transform-origin: right center;
-}
-
-@keyframes shootAcross {
-    0% {
-        transform: translate(0, 0) scale(0.7) rotate(-15deg);
-        opacity: 0;
-    }
-    15% { opacity: 1; }
-    85% { opacity: 1; }
-    100% {
-        transform: translate(360px, -150px) scale(1.25) rotate(10deg);
-        opacity: 0;
-    }
-}
-
-.sky-prompt {
-    color: #ffe8f3;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 18px;
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(6px);
-    padding: 10px 22px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    pointer-events: none;
-}
-
 /* Cute Corner Mascot */
 .mascot-wrap {
     position: fixed;
@@ -1038,14 +972,13 @@ h1 {
         <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
-        <span class="dot"></span>
     </div>
     <audio id="bgMusic" src="vaaroon-anand-bhaskar-mirzapur-lyrics_rHjE3Mfp.mp3" loop preload="auto"></audio>
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
-        <span class="vinyl-disc" aria-hidden="true"></span>
-        <span id="musicLabel">Play Vaaroon ✨</span>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="गाणे वाजवा">
+        <span class="music-pill-icon" id="musicIcon" aria-hidden="true">🎵</span>
+        <span id="musicLabel">वारुण</span>
         <span class="eq-bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span>
         </span>
     </button>
 </header>
@@ -1054,65 +987,65 @@ h1 {
     <!-- 1. Welcome -->
     <section class="section" id="welcome">
         <div class="welcome-emoji-wrap">🎂✨</div>
-        <span class="badge">💖 Special Birthday Edition</span>
-        <h1>Happy Birthday, <span class="script-name">Snehal</span>!</h1>
+        <span class="badge">💖 खास वाढदिवस स्पेशल</span>
+        <h1>वाढदिवसाच्या शुभेच्छा, <span class="script-name">स्नेहल</span>!</h1>
         <p class="subtitle">
-            I made a little interactive surprise just for you. Ready to unwrap your birthday wishes?
+            तुझ्यासाठी एक छोटेसे, गोड सरप्राइज बनवले आहे. तुझ्या वाढदिवसाच्या शुभेच्छा उघडायला तयार आहेस का?
         </p>
         <div class="btn-row">
-            <button class="btn btn-primary" onclick="goToStage(1)">YES, Show Me! 💖</button>
-            <button class="btn btn-soft" id="shyBtn" onclick="teaseButton()">Wait, I'm shy 🙈</button>
+            <button class="btn btn-primary" onclick="goToStage(1)">हो, नक्कीच! 💖</button>
+            <button class="btn btn-soft" id="shyBtn" onclick="teaseButton()">थांब, मला लाज वाटतेय 🙈</button>
         </div>
         <p class="tease-note" id="teaseNote"></p>
     </section>
 
     <!-- 2. Gallery -->
     <section class="section hidden" id="gallery">
-        <span class="badge">📸 Sweet Moments</span>
-        <h1>Our Cute Memories</h1>
+        <span class="badge">📸 गोड आठवणी</span>
+        <h1>आपल्या गोड आठवणी</h1>
         <p class="subtitle">
-            Every smile and every laugh with you is a favorite memory. (Tip: click any frame to add a photo!)
+            तुझ्यासोबतचा प्रत्येक क्षण आणि प्रत्येक हास्य खूप खास आहे. (टीप: फोटो जोडण्यासाठी कोणत्याही फ्रेमवर क्लिक करा!)
         </p>
 
         <div class="gallery" id="galleryGrid">
             <div class="polaroid" onclick="pickPhoto(0)">
                 <div class="photo-frame">
-                    <img src="photo1.jpg" alt="Memory 1" onerror="handleImgError(this, 1)">
+                    <img src="photo1.jpg" alt="आठवण १" onerror="handleImgError(this, 1)">
                 </div>
-                <div class="polaroid-caption">Cutest Smile 💕</div>
+                <div class="polaroid-caption">सर्वात गोड हास्य 💕</div>
             </div>
             <div class="polaroid" onclick="pickPhoto(1)">
                 <div class="photo-frame">
-                    <img src="photo2.jpg" alt="Memory 2" onerror="handleImgError(this, 2)">
+                    <img src="photo2.jpg" alt="आठवण २" onerror="handleImgError(this, 2)">
                 </div>
-                <div class="polaroid-caption">Best Laughs ✨</div>
+                <div class="polaroid-caption">मस्त गप्पा आणि हास्य ✨</div>
             </div>
             <div class="polaroid" onclick="pickPhoto(2)">
                 <div class="photo-frame">
-                    <img src="photo3.jpg" alt="Memory 3" onerror="handleImgError(this, 3)">
+                    <img src="photo3.jpg" alt="आठवण ३" onerror="handleImgError(this, 3)">
                 </div>
-                <div class="polaroid-caption">Pure Sunshine 🌸</div>
+                <div class="polaroid-caption">खरी खुशी 🌸</div>
             </div>
             <div class="polaroid" onclick="pickPhoto(3)">
                 <div class="photo-frame">
-                    <img src="photo4.jpg" alt="Memory 4" onerror="handleImgError(this, 4)">
+                    <img src="photo4.jpg" alt="आठवण ४" onerror="handleImgError(this, 4)">
                 </div>
-                <div class="polaroid-caption">Forever Favorite 💖</div>
+                <div class="polaroid-caption">नेहमीच आवडती 💖</div>
             </div>
         </div>
 
         <input type="file" id="photoPicker" accept="image/*" class="hidden">
 
         <div class="btn-row">
-            <button class="btn btn-primary" onclick="goToStage(2)">Next Surprise 🎈</button>
+            <button class="btn btn-primary" onclick="goToStage(2)">पुढचे सरप्राइज 🎈</button>
         </div>
     </section>
 
     <!-- 3. Balloons -->
     <section class="section hidden" id="balloonsSection">
-        <span class="badge">🎈 Mini Game</span>
-        <h1>Pop All 4 Balloons!</h1>
-        <p class="subtitle">Tap each floating balloon to reveal your secret birthday message.</p>
+        <span class="badge">🎈 छोटासा खेळ</span>
+        <h1>सर्व ४ फुगे फोड!</h1>
+        <p class="subtitle">तुझा खास वाढदिवसाचा मेसेज पाहण्यासाठी प्रत्येक फुग्यावर टॅप कर.</p>
 
         <div class="balloon-arena" id="balloonArena"></div>
         <div class="revealed-words" id="revealedWords"></div>
@@ -1120,11 +1053,11 @@ h1 {
 
     <!-- 4. Cake -->
     <section class="section hidden" id="cakeSection">
-        <span class="badge">🕯️ Make a Wish</span>
-        <h1>Blow Out the Candle!</h1>
-        <p class="subtitle">Close your eyes, make a sweet birthday wish, and tap the cake.</p>
+        <span class="badge">🕯️ एक इच्छा माग</span>
+        <h1>मेणबत्ती विझव!</h1>
+        <p class="subtitle">डोळे मिटून एक गोड इच्छा माग आणि केकवर टॅप कर.</p>
 
-        <div class="cake-stage" onclick="blowCandle()" role="button" tabindex="0" aria-label="Birthday cake">
+        <div class="cake-stage" onclick="blowCandle()" role="button" tabindex="0" aria-label="वाढदिवसाचा केक">
             <div class="cake-wrap">
                 <div class="candle">
                     <div class="flame" id="candleFlame"></div>
@@ -1136,51 +1069,38 @@ h1 {
             </div>
         </div>
 
-        <button class="btn btn-primary" onclick="blowCandle()">Make a Wish & Blow 🌬️✨</button>
+        <button class="btn btn-primary" onclick="blowCandle()">इच्छा माग आणि फुंकर मार 🌬️✨</button>
     </section>
 
-    <!-- 5. Wishing Star Sky -->
-    <section class="section hidden" id="wishSkySection">
-        <span class="badge">🌟 Secret Wish</span>
-        <h1>Send Your Wish to the Stars!</h1>
-        <p class="subtitle">Tap the starry sky to launch your birthday wish into the universe.</p>
-
-        <div class="wish-sky" id="wishSky" onclick="launchWishStar()" role="button" tabindex="0" aria-label="Starry wish sky">
-            <span class="sky-prompt" id="skyPrompt">Tap to send your wish ✨</span>
-        </div>
-
-        <button class="btn btn-primary" onclick="launchWishStar()">Launch Wishing Star 🌟</button>
-    </section>
-
-    <!-- 6. Gift Box Unwrap -->
+    <!-- 5. Gift Box Unwrap -->
     <section class="section hidden" id="giftSection">
-        <span class="badge">🎁 Special Delivery</span>
-        <h1>Tap to Unwrap Your Gift!</h1>
-        <p class="subtitle">There's a sweet birthday letter waiting inside just for you.</p>
+        <span class="badge">🎁 खास भेट</span>
+        <h1>तुझी भेट उघडण्यासाठी टॅप कर!</h1>
+        <p class="subtitle">आत फक्त तुझ्यासाठी एक गोड वाढदिवसाचे पत्र आहे.</p>
 
-        <div class="gift-stage" onclick="tapGift()" role="button" tabindex="0" aria-label="Unwrap birthday gift">
+        <div class="gift-stage" onclick="tapGift()" role="button" tabindex="0" aria-label="वाढदिवसाची भेट उघडा">
             <div class="gift-box-wrap" id="giftBoxWrap">
                 <div class="gift-bow"></div>
                 <div class="gift-lid"></div>
                 <div class="gift-body"></div>
             </div>
-            <p class="gift-tap-hint" id="giftTapHint">Tap 3 times to open! (0 / 3) 🎀</p>
+            <p class="gift-tap-hint" id="giftTapHint">उघडण्यासाठी ३ वेळा टॅप कर! (0 / 3) 🎀</p>
         </div>
     </section>
 
-    <!-- 6. Final Wish -->
+    <!-- 7. Final Wish -->
     <section class="section hidden" id="final">
-        <span class="badge">💌 With All My Love</span>
-        <h1>Happy Birthday, <span class="script-name">Snehal</span>! 💖</h1>
+        <span class="badge">💌 खूप साऱ्या प्रेमाने</span>
+        <h1>वाढदिवसाच्या शुभेच्छा, <span class="script-name">स्नेहल</span>! 💖</h1>
 
         <div class="letter-box">
             <p id="letterText"></p>
         </div>
 
         <div class="btn-row">
-            <button class="btn btn-primary" onclick="pullCuteNote()">Pull a Cute Note 💌</button>
-            <button class="btn btn-soft" onclick="sendHug()">Send Birthday Hug 🤗</button>
-            <button class="btn btn-soft" onclick="replay()">Replay Surprise 🔄</button>
+            <button class="btn btn-primary" onclick="pullCuteNote()">एक गोड चिठ्ठी काढ 💌</button>
+            <button class="btn btn-soft" onclick="sendHug()">वाढदिवसाची मिठी पाठव 🤗</button>
+            <button class="btn btn-soft" onclick="replay()">पुन्हा पहा 🔄</button>
         </div>
         <div class="cute-note-card hidden" id="cuteNoteDisplay"></div>
         <p class="hug-counter" id="hugCounter"></p>
@@ -1188,18 +1108,17 @@ h1 {
 </main>
 
 <div class="mascot-wrap" aria-live="polite">
-    <div class="mascot-bubble" id="mascotBubble">Hi Snehal! Ready for your surprise? 💖</div>
-    <button class="mascot-btn" id="mascotBtn" onclick="cheerMascot()" aria-label="Cute bunny mascot">🐰</button>
+    <div class="mascot-bubble" id="mascotBubble">हाय स्नेहल! तुझ्या सरप्राइजसाठी तयार आहेस ना? 💖</div>
+    <button class="mascot-btn" id="mascotBtn" onclick="cheerMascot()" aria-label="गोंडस ससा">🐰</button>
 </div>
 
 <script>
-const stageIds = ['welcome', 'gallery', 'balloonsSection', 'cakeSection', 'wishSkySection', 'giftSection', 'final'];
+const stageIds = ['welcome', 'gallery', 'balloonsSection', 'cakeSection', 'giftSection', 'final'];
 let currentStage = 0;
 let shyClicks = 0;
 let hugCount = 0;
 let activePhotoIndex = 0;
 let candleBlown = false;
-let starLaunched = false;
 let giftTaps = 0;
 let typewriterTimer = null;
 let noteIndex = 0;
@@ -1238,17 +1157,16 @@ function goToStage(index) {
         document.getElementById('candleFlame').classList.remove('blown');
         document.getElementById('smokeContainer').innerHTML = '';
     }
-    if (index === 4) setupWishSky();
-    if (index === 5) setupGift();
-    if (index === 6) startTypewriter();
+    if (index === 4) setupGift();
+    if (index === 5) startTypewriter();
     updateMascotForStage(index);
 }
 
 function teaseButton() {
     const messages = [
-        "Aww, don't be shy! It's super cute 💕",
-        "Pretty please? Snehal deserves a birthday surprise! ✨",
-        "Okay, I'm opening it anyway! 🎀"
+        "अरे, लाजू नकोस! हे खूप गोड आहे 💕",
+        "प्लीज ना? स्नेहलसाठी खास सरप्राइज आहे! ✨",
+        "ठीक आहे, मीच उघडते मग! 🎀"
     ];
     document.getElementById('teaseNote').textContent = messages[Math.min(shyClicks, messages.length - 1)];
     shyClicks++;
@@ -1265,7 +1183,7 @@ function handleImgError(img, num) {
     ph.className = 'photo-placeholder';
     ph.innerHTML = `
         <span class="ph-icon">${['🥰', '📸', '🌷', '💝'][num - 1]}</span>
-        <span class="ph-hint">Click to add photo${num}.jpg</span>
+        <span class="ph-hint">photo${num}.jpg जोडण्यासाठी क्लिक करा</span>
     `;
     frame.appendChild(ph);
 }
@@ -1299,7 +1217,7 @@ function setupBalloons() {
     arena.innerHTML = '';
     wordsEl.innerHTML = '';
 
-    const words = ['You', 'Are', 'So', 'Special ✨'];
+    const words = ['तू', 'खूपच', 'खास', 'आहेस ✨'];
     const colors = [
         'linear-gradient(135deg, #ff5c93, #ff85b3)',
         'linear-gradient(135deg, #ff9a76, #ffbe76)',
@@ -1371,46 +1289,12 @@ function blowCandle() {
     setTimeout(() => goToStage(4), 1350);
 }
 
-// --- Wishing Star Sky ---
-function setupWishSky() {
-    starLaunched = false;
-    const sky = document.getElementById('wishSky');
-    sky.innerHTML = '<span class="sky-prompt" id="skyPrompt">Tap to send your wish ✨</span>';
-    for (let i = 0; i < 22; i++) {
-        const s = document.createElement('span');
-        s.className = 'twinkle-star';
-        s.textContent = i % 3 === 0 ? '✦' : '✨';
-        s.style.left = (5 + Math.random() * 90) + '%';
-        s.style.top = (8 + Math.random() * 82) + '%';
-        s.style.animationDelay = (Math.random() * 2) + 's';
-        s.style.fontSize = (10 + Math.random() * 10) + 'px';
-        sky.appendChild(s);
-    }
-}
-
-function launchWishStar() {
-    if (starLaunched) return;
-    starLaunched = true;
-    playPopSound();
-    const sky = document.getElementById('wishSky');
-    const prompt = document.getElementById('skyPrompt');
-    if (prompt) prompt.textContent = 'Wish sent to the stars! 🌟';
-
-    const star = document.createElement('span');
-    star.className = 'shooting-star';
-    star.textContent = '🌟';
-    sky.appendChild(star);
-
-    launchConfetti(60);
-    setTimeout(() => goToStage(5), 1250);
-}
-
 // --- Gift Box Unwrap ---
 function setupGift() {
     giftTaps = 0;
     const wrap = document.getElementById('giftBoxWrap');
     wrap.classList.remove('opened', 'shake');
-    document.getElementById('giftTapHint').textContent = 'Tap 3 times to open! (0 / 3) 🎀';
+    document.getElementById('giftTapHint').textContent = 'उघडण्यासाठी ३ वेळा टॅप कर! (0 / 3) 🎀';
 }
 
 function tapGift() {
@@ -1426,23 +1310,23 @@ function tapGift() {
     if (giftTaps < 3) {
         document.getElementById('giftTapHint').textContent =
             giftTaps === 1
-                ? 'Ooh it moved! Tap again! (1 / 3) ✨'
-                : 'Almost open! One more tap! (2 / 3) 💖';
+                ? 'अरे वा, हलले! पुन्हा टॅप कर! (1 / 3) ✨'
+                : 'जवळपास उघडलेच! अजून एक टॅप! (2 / 3) 💖';
     } else {
         wrap.classList.add('opened');
-        document.getElementById('giftTapHint').textContent = 'Yay!! Opening your letter... 💌';
+        document.getElementById('giftTapHint').textContent = 'येस्स्!! तुझे पत्र उघडत आहे... 💌';
         const rect = wrap.getBoundingClientRect();
         launchConfetti(120, rect.left + rect.width / 2, rect.top + rect.height / 2);
-        setTimeout(() => goToStage(6), 950);
+        setTimeout(() => goToStage(5), 950);
     }
 }
 
 // --- Typewriter Reveal for Final Letter ---
 const finalLetterMessage =
-    "You are truly one of a kind. Thank you for all the beautiful memories, " +
-    "warm smiles, endless laughter, and kindness you bring into the world. " +
-    "May this year bring you pure happiness, big dreams coming true, " +
-    "magical adventures, and all the love your heart can hold. ✨🎉❤️";
+    "तू खरोखरच खूप खास आहेस. आपल्या सुंदर आठवणी, गोड हास्य, " +
+    "मनमोकळी मस्ती आणि तू सर्वांना देत असलेल्या प्रेमाबद्दल खूप खूप धन्यवाद. " +
+    "हे नवे वर्ष तुझ्या आयुष्यात भरपूर आनंद, मोठी स्वप्ने पूर्ण होण्याचे यश, " +
+    "मस्त प्रवास आणि तुझ्या मनासारखे सर्व सुख घेऊन येवो, हीच सदिच्छा! ✨🎉❤️";
 
 function startTypewriter() {
     clearTimeout(typewriterTimer);
@@ -1470,12 +1354,12 @@ function startTypewriter() {
 
 // --- Compliments / Reasons Jar ---
 const cuteNotes = [
-    "Your smile can instantly brighten anyone's whole day! 🌸",
-    "You have the warmest, kindest heart ever. 💖",
-    "Every moment with you turns into a favorite memory. 📸",
-    "You make ordinary days feel like a celebration! ✨",
-    "Honestly, the world is way cuter with you in it. 🎀",
-    "You deserve every bit of happiness today and always! 🎂"
+    "तुझे एक गोड हास्य कोणाचाही पूर्ण दिवस सुंदर बनवू शकते! 🌸",
+    "तुझे मन खूपच निर्मळ आणि प्रेमळ आहे. 💖",
+    "तुझ्यासोबतचा प्रत्येक क्षण एक खास आठवण बनतो. 📸",
+    "तू साध्या दिवसांनाही सणासारखे आनंदी बनवतेस! ✨",
+    "खरं सांगायचं तर, तुझ्यामुळे हे जग अधिक सुंदर वाटतं! 🎀",
+    "तुला आज आणि नेहमीच जगातील सर्व आनंद मिळो! 🎂"
 ];
 
 function pullCuteNote() {
@@ -1492,20 +1376,19 @@ function pullCuteNote() {
 
 // --- Cute Corner Mascot ---
 const stageMascotLines = [
-    "Hi Snehal! Ready for your surprise? 💖",
-    "Aww, look at these cute memories! 📸",
-    "Pop 'em all! Every single one! 🎈",
-    "Make a big, sweet birthday wish! 🕯️",
-    "Send your wish up to the stars! 🌟",
-    "Tap the gift! What's inside?! 🎁",
-    "Happy Birthday, Snehal!! 🥳💖"
+    "हाय स्नेहल! तुझ्या सरप्राइजसाठी तयार आहेस ना? 💖",
+    "वॉव, या गोड आठवणी किती छान आहेत! 📸",
+    "सर्व फुगे फोड! एकही सोडू नकोस! 🎈",
+    "एक मोठी आणि गोड इच्छा माग! 🕯️",
+    "गिफ्टवर टॅप कर! आत काय असेल बरं?! 🎁",
+    "वाढदिवसाच्या खूप शुभेच्छा, स्नेहल!! 🥳💖"
 ];
 
 const mascotCheers = [
-    "Yay!! You're the cutest! 🐰✨",
-    "Happy Birthday Snehal!! 🎂💖",
-    "Sending extra bunny hugs! 🤗🎀",
-    "Sparkle sparkle!! 🌟💕"
+    "येस्स्!! तू खूपच क्यूट आहेस! 🐰✨",
+    "वाढदिवसाच्या शुभेच्छा स्नेहल!! 🎂💖",
+    "सशाकडून खूप साऱ्या गोड मिठ्या! 🤗🎀",
+    "चमचमते तारे आणि खूप आनंद!! 🌟💕"
 ];
 
 function setMascotBubble(text) {
@@ -1533,7 +1416,7 @@ function cheerMascot() {
 function sendHug() {
     hugCount++;
     const counter = document.getElementById('hugCounter');
-    counter.textContent = `💖 ${hugCount} virtual birthday ${hugCount === 1 ? 'hug' : 'hugs'} sent to Snehal!`;
+    counter.textContent = `💖 स्नेहलला ${hugCount} गोड वाढदिवसाची ${hugCount === 1 ? 'मिठी पाठवली' : 'मिठ्या पाठवल्या'}!`;
     launchConfetti(65);
 }
 
@@ -1637,13 +1520,15 @@ function playPopSound() {
 function toggleMusic() {
     const audio = document.getElementById('bgMusic');
     const btn = document.getElementById('musicBtn');
+    const icon = document.getElementById('musicIcon');
     const label = document.getElementById('musicLabel');
 
     if (musicPlaying) {
         musicPlaying = false;
         audio.pause();
         btn.classList.remove('playing');
-        label.textContent = 'Play Vaaroon ✨';
+        icon.textContent = '🎵';
+        label.textContent = 'वारुण';
         return;
     }
 
@@ -1651,9 +1536,10 @@ function toggleMusic() {
     audio.play().then(() => {
         musicPlaying = true;
         btn.classList.add('playing');
-        label.textContent = 'Vaaroon • Playing';
+        icon.textContent = '💿';
+        label.textContent = 'वारुण';
     }).catch(() => {
-        label.textContent = 'Tap again to play 🎵';
+        icon.textContent = '🎵';
     });
 }
 </script>
