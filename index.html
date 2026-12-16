@@ -10,18 +10,19 @@
 
 <style>
 :root {
-    --bg-1: #fff0f6;
-    --bg-2: #ffe3ec;
-    --bg-3: #f3e8ff;
-    --pink: #ff5c93;
-    --pink-dark: #e83e7c;
-    --pink-soft: #ffb3cd;
-    --lavender: #b983ff;
-    --peach: #ff9a76;
-    --cream: #fff9fb;
-    --text: #6b2d4c;
-    --text-soft: #9c5b7b;
-    --card-shadow: 0 18px 45px rgba(255, 92, 147, 0.16);
+    --bg-1: #f5fcf6;
+    --bg-2: #eaf7ed;
+    --bg-3: #f9fcf4;
+    --pink: #7ec8a3;
+    --pink-dark: #3f7d5d;
+    --pink-soft: #cbead8;
+    --lavender: #9ed7c0;
+    --mint: #b8e8cf;
+    --peach: #f7dab9;
+    --cream: #fcfefb;
+    --text: #314f3f;
+    --text-soft: #60806e;
+    --card-shadow: 0 18px 45px rgba(88, 158, 118, 0.14);
 }
 
 * {
@@ -32,7 +33,7 @@
 
 body {
     font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
     background-size: 200% 200%;
     animation: gradientShift 14s ease infinite;
     color: var(--text);
@@ -97,19 +98,19 @@ body {
 .progress-dots {
     display: flex;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(10px);
     padding: 8px 14px;
     border-radius: 999px;
-    box-shadow: 0 6px 20px rgba(255, 92, 147, 0.12);
-    border: 1.5px solid rgba(255, 179, 205, 0.5);
+    box-shadow: 0 6px 20px rgba(88, 158, 118, 0.13);
+    border: 1.5px solid rgba(184, 232, 207, 0.75);
 }
 
 .dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #f5c6d8;
+    background: #d5efe0;
     transition: all 0.35s ease;
 }
 
@@ -120,13 +121,13 @@ body {
 }
 
 .dot.done {
-    background: var(--lavender);
+    background: #b0e2c7;
 }
 
 .music-btn {
-    background: linear-gradient(135deg, #fff, #ffe9f3);
+    background: linear-gradient(135deg, #ffffff, #effaf3);
     backdrop-filter: blur(12px);
-    border: 2px solid #ffb3cd;
+    border: 2px solid #cbead8;
     color: var(--pink-dark);
     padding: 5px;
     border-radius: 999px;
@@ -134,7 +135,7 @@ body {
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(255, 92, 147, 0.16);
+    box-shadow: 0 8px 20px rgba(88, 158, 118, 0.15);
     transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: flex;
     align-items: center;
@@ -143,29 +144,29 @@ body {
 
 .music-btn:hover {
     transform: translateY(-2px) scale(1.06);
-    box-shadow: 0 12px 24px rgba(255, 92, 147, 0.25);
+    box-shadow: 0 12px 24px rgba(88, 158, 118, 0.24);
 }
 
 .music-btn.playing {
-    background: linear-gradient(135deg, #ff5c93, #b983ff);
-    border-color: rgba(255, 255, 255, 0.9);
+    background: linear-gradient(135deg, #7ec8a3, #9fd9bf);
+    border-color: rgba(255, 255, 255, 0.92);
     color: #fff;
     padding: 6px 15px 6px 7px;
     gap: 8px;
-    box-shadow: 0 10px 26px rgba(255, 92, 147, 0.36);
+    box-shadow: 0 10px 26px rgba(126, 200, 163, 0.34);
 }
 
 .music-pill-icon {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ff5c93, #ff85b3);
+    background: linear-gradient(135deg, #7ec8a3, #a2dec0);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 14px;
-    box-shadow: 0 3px 8px rgba(255, 92, 147, 0.3);
+    box-shadow: 0 3px 8px rgba(126, 200, 163, 0.3);
     flex-shrink: 0;
     transition: transform 0.25s ease, background 0.25s ease;
 }
@@ -230,12 +231,12 @@ body {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #fff, #ffe9f3);
-    border: 2px solid #ffb3cd;
+    background: linear-gradient(135deg, #ffffff, #effaf3);
+    border: 2px solid #cbead8;
     color: var(--pink-dark);
     font-size: 13px;
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(255, 92, 147, 0.14);
+    box-shadow: 0 8px 18px rgba(88, 158, 118, 0.14);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -252,12 +253,12 @@ body {
     top: calc(100% + 10px);
     right: 0;
     width: 195px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(14px);
-    border: 2px solid #ffc4dc;
+    border: 2px solid #cbead8;
     border-radius: 20px;
     padding: 8px;
-    box-shadow: 0 16px 36px rgba(255, 92, 147, 0.22);
+    box-shadow: 0 16px 36px rgba(88, 158, 118, 0.2);
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -283,12 +284,12 @@ body {
 }
 
 .playlist-item:hover {
-    background: #fff0f6;
+    background: #eef9f2;
     transform: translateX(2px);
 }
 
 .playlist-item.active {
-    background: linear-gradient(135deg, #ff5c93, #b983ff);
+    background: linear-gradient(135deg, #7ec8a3, #9fd9bf);
     color: #fff;
 }
 
@@ -337,7 +338,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #ffe3ef;
+    background: #eef9f2;
     color: var(--pink-dark);
     font-family: 'Fredoka', sans-serif;
     font-size: 14px;
@@ -345,7 +346,7 @@ body {
     padding: 6px 16px;
     border-radius: 999px;
     margin-bottom: 16px;
-    border: 1px solid #ffc2da;
+    border: 1px solid #cbead8;
 }
 
 h1 {
@@ -391,14 +392,14 @@ h1 {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #ff5c93, #ff85b3);
+    background: linear-gradient(135deg, #7ec8a3, #9fd9bf);
     color: white;
-    box-shadow: 0 10px 24px rgba(255, 92, 147, 0.34);
+    box-shadow: 0 10px 24px rgba(126, 200, 163, 0.32);
 }
 
 .btn-primary:hover {
     transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 14px 28px rgba(255, 92, 147, 0.42);
+    box-shadow: 0 14px 28px rgba(126, 200, 163, 0.42);
 }
 
 .btn-primary:active {
@@ -406,13 +407,13 @@ h1 {
 }
 
 .btn-soft {
-    background: #fff0f6;
+    background: #f4fbf7;
     color: var(--pink-dark);
-    border: 2px solid #ffc4dc;
+    border: 2px solid #cbead8;
 }
 
 .btn-soft:hover {
-    background: #ffe3ef;
+    background: #e7f6ee;
     transform: translateY(-2px);
 }
 
@@ -472,7 +473,7 @@ h1 {
     transform: translateX(-50%) rotate(-3deg);
     width: 58px;
     height: 18px;
-    background: rgba(255, 196, 220, 0.72);
+    background: rgba(184, 232, 207, 0.78);
     border-radius: 4px;
 }
 
@@ -481,7 +482,7 @@ h1 {
     aspect-ratio: 1 / 1;
     border-radius: 12px;
     overflow: hidden;
-    background: linear-gradient(135deg, #ffe5f0, #f3e8ff);
+    background: linear-gradient(135deg, #eef9f2, #fdf8ec);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -527,9 +528,9 @@ h1 {
     position: relative;
     width: 100%;
     height: 290px;
-    background: linear-gradient(180deg, rgba(255, 240, 246, 0.7), rgba(243, 232, 255, 0.5));
+    background: linear-gradient(180deg, rgba(245, 252, 246, 0.85), rgba(234, 247, 237, 0.72));
     border-radius: 26px;
-    border: 2px dashed #ffc4dc;
+    border: 2px dashed #bfe4cf;
     margin: 10px 0 22px;
     overflow: hidden;
 }
@@ -593,13 +594,13 @@ h1 {
 }
 
 .word-pill {
-    background: linear-gradient(135deg, #ff5c93, #b983ff);
-    color: white;
+    background: linear-gradient(135deg, #b99ef2, #9edec9);
+    color: #fff;
     font-family: 'Fredoka', sans-serif;
     font-size: 20px;
     padding: 8px 20px;
     border-radius: 999px;
-    box-shadow: 0 8px 18px rgba(185, 131, 255, 0.3);
+    box-shadow: 0 8px 18px rgba(185, 158, 242, 0.28);
     animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -703,11 +704,11 @@ h1 {
 .cake-top {
     width: 145px;
     height: 48px;
-    background: #ffb3cd;
+    background: #ffd1dc;
     border-radius: 16px 16px 6px 6px;
     position: relative;
     z-index: 2;
-    box-shadow: inset 0 -6px 0 rgba(232, 62, 124, 0.16);
+    box-shadow: inset 0 -6px 0 rgba(229, 140, 166, 0.22);
 }
 
 .cake-top::after {
@@ -717,18 +718,18 @@ h1 {
     left: 0;
     right: 0;
     height: 18px;
-    background: #fff9fb;
+    background: #fffdf8;
     border-radius: 16px 16px 12px 12px;
 }
 
 .cake-bottom {
     width: 190px;
     height: 62px;
-    background: #ff85b3;
+    background: #ffe2b8;
     border-radius: 16px 16px 14px 14px;
     position: relative;
     z-index: 1;
-    box-shadow: inset 0 -8px 0 rgba(214, 51, 132, 0.18);
+    box-shadow: inset 0 -8px 0 rgba(232, 184, 120, 0.26);
 }
 
 .cake-bottom::after {
@@ -827,11 +828,11 @@ h1 {
 .gift-lid {
     width: 156px;
     height: 36px;
-    background: linear-gradient(135deg, #ff70a6, #ff4d94);
+    background: linear-gradient(135deg, #9ad9b8, #7ec8a3);
     border-radius: 12px;
     position: relative;
     z-index: 3;
-    box-shadow: 0 6px 14px rgba(232, 62, 124, 0.24);
+    box-shadow: 0 6px 14px rgba(126, 200, 163, 0.25);
     transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
 }
 
@@ -842,17 +843,17 @@ h1 {
     transform: translateX(-50%);
     width: 26px;
     height: 100%;
-    background: #ffd166;
+    background: #ffe599;
 }
 
 .gift-body {
     width: 140px;
     height: 92px;
-    background: linear-gradient(135deg, #ff85b3, #ff5c93);
+    background: linear-gradient(135deg, #b5e6cb, #94d6b4);
     border-radius: 6px 6px 18px 18px;
     position: relative;
     z-index: 2;
-    box-shadow: 0 14px 28px rgba(255, 92, 147, 0.25);
+    box-shadow: 0 14px 28px rgba(126, 200, 163, 0.26);
 }
 
 .gift-body::after {
@@ -880,15 +881,15 @@ h1 {
 
 /* Final Card */
 .letter-box {
-    background: linear-gradient(135deg, #fff9fb, #fff0f6);
-    border: 2px solid #ffd1e3;
+    background: linear-gradient(135deg, #fcfefb, #eef9f2);
+    border: 2px solid #cbead8;
     border-radius: 24px;
     padding: 28px 24px;
     max-width: 600px;
     width: 100%;
     min-height: 150px;
     margin: 10px 0 22px;
-    box-shadow: inset 0 0 24px rgba(255, 179, 205, 0.22);
+    box-shadow: inset 0 0 24px rgba(158, 215, 192, 0.16);
 }
 
 .letter-box p {
@@ -915,14 +916,14 @@ h1 {
 .cute-note-card {
     margin-top: 16px;
     max-width: 500px;
-    background: linear-gradient(135deg, #fff5fa, #f6edff);
-    border: 2px dashed #d8b4fe;
+    background: linear-gradient(135deg, #f4fbf7, #fdf9ed);
+    border: 2px dashed #a8dec1;
     border-radius: 20px;
     padding: 14px 20px;
     font-family: 'Fredoka', sans-serif;
     font-size: 17px;
     color: var(--text);
-    box-shadow: 0 10px 22px rgba(185, 131, 255, 0.16);
+    box-shadow: 0 10px 22px rgba(126, 200, 163, 0.16);
     animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -948,14 +949,14 @@ h1 {
 }
 
 .mascot-bubble {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     color: var(--text);
     font-family: 'Fredoka', sans-serif;
     font-size: 14px;
     padding: 8px 14px;
     border-radius: 18px 18px 4px 18px;
-    box-shadow: 0 10px 22px rgba(255, 92, 147, 0.18);
-    border: 1.5px solid #ffc4dc;
+    box-shadow: 0 10px 22px rgba(88, 158, 118, 0.18);
+    border: 1.5px solid #cbead8;
     max-width: 205px;
     text-align: center;
     animation: popIn 0.35s ease;
@@ -966,9 +967,9 @@ h1 {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    border: 2.5px solid #ffc4dc;
-    background: linear-gradient(135deg, #fff, #ffe8f2);
-    box-shadow: 0 10px 24px rgba(255, 92, 147, 0.24);
+    border: 2.5px solid #cbead8;
+    background: linear-gradient(135deg, #fcfefb, #ebf8f0);
+    box-shadow: 0 10px 24px rgba(88, 158, 118, 0.22);
     font-size: 34px;
     cursor: pointer;
     pointer-events: auto;
@@ -1046,11 +1047,11 @@ h1 {
         <span class="dot"></span>
         <span class="dot"></span>
     </div>
-    <audio id="bgMusic" src="saj hyo tuza lyrics _ baban _ lyrics love music marathi.mp3" loop preload="auto"></audio>
+    <audio id="bgMusic" src="Alfaaz – Hamza Malik & Zain Zohaib _ Official Lyrics Video _ New Pakistani Song 2026.mp3" loop preload="auto"></audio>
     <div class="music-controls" id="musicControls">
         <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="गाणे वाजवा">
             <span class="music-pill-icon" id="musicIcon" aria-hidden="true">🎵</span>
-            <span id="musicLabel">साज ह्यो तुझा</span>
+            <span id="musicLabel">अल्फाज़</span>
             <span class="eq-bars" aria-hidden="true">
                 <span></span><span></span><span></span>
             </span>
@@ -1218,9 +1219,14 @@ let noteIndex = 0;
 
 // --- Stage navigation ---
 function goToStage(index) {
+    const prevStage = currentStage;
     document.getElementById(stageIds[currentStage]).classList.add('hidden');
     currentStage = index;
     document.getElementById(stageIds[currentStage]).classList.remove('hidden');
+
+    if (prevStage === 0 && index === 1 && !musicPlaying) {
+        toggleMusic();
+    }
 
     const dots = document.querySelectorAll('#progressDots .dot');
     dots.forEach((dot, i) => {
@@ -1595,6 +1601,7 @@ function playPopSound() {
 }
 
 const songs = [
+    { title: 'अल्फाज़', emoji: '💫', src: 'Alfaaz – Hamza Malik & Zain Zohaib _ Official Lyrics Video _ New Pakistani Song 2026.mp3' },
     { title: 'साज ह्यो तुझा', emoji: '💖', src: 'saj hyo tuza lyrics _ baban _ lyrics love music marathi.mp3' },
     { title: 'कधी तू', emoji: '🌸', src: 'Kadhi Tu Song with Lyrics _ Mumbai Pune Mumbai _ Superhit Marathi Song _ Swapnil Joshi, Mukta Barve.mp3' },
     { title: 'वारुण', emoji: '✨', src: 'vaaroon-anand-bhaskar-mirzapur-lyrics_rHjE3Mfp.mp3' }
