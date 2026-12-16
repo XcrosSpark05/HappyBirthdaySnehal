@@ -219,6 +219,79 @@ body {
     to { height: 14px; }
 }
 
+.music-controls {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.playlist-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff, #ffe9f3);
+    border: 2px solid #ffb3cd;
+    color: var(--pink-dark);
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(255, 92, 147, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.playlist-btn:hover {
+    transform: translateY(-2px) scale(1.06);
+    background: #fff;
+}
+
+.playlist-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 195px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    border: 2px solid #ffc4dc;
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: 0 16px 36px rgba(255, 92, 147, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 40;
+    animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.playlist-item {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Fredoka', 'Noto Sans Devanagari', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.playlist-item:hover {
+    background: #fff0f6;
+    transform: translateX(2px);
+}
+
+.playlist-item.active {
+    background: linear-gradient(135deg, #ff5c93, #b983ff);
+    color: #fff;
+}
+
 /* Main Stage */
 .stage {
     position: relative;
@@ -973,14 +1046,18 @@ h1 {
         <span class="dot"></span>
         <span class="dot"></span>
     </div>
-    <audio id="bgMusic" src="vaaroon-anand-bhaskar-mirzapur-lyrics_rHjE3Mfp.mp3" loop preload="auto"></audio>
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="गाणे वाजवा">
-        <span class="music-pill-icon" id="musicIcon" aria-hidden="true">🎵</span>
-        <span id="musicLabel">वारुण</span>
-        <span class="eq-bars" aria-hidden="true">
-            <span></span><span></span><span></span>
-        </span>
-    </button>
+    <audio id="bgMusic" src="saj hyo tuza lyrics _ baban _ lyrics love music marathi.mp3" loop preload="auto"></audio>
+    <div class="music-controls" id="musicControls">
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="गाणे वाजवा">
+            <span class="music-pill-icon" id="musicIcon" aria-hidden="true">🎵</span>
+            <span id="musicLabel">साज ह्यो तुझा</span>
+            <span class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+        </button>
+        <button class="playlist-btn" id="playlistBtn" onclick="togglePlaylistMenu(event)" aria-label="गाणे निवडा" title="गाणे बदला 🎶">🎶</button>
+        <div class="playlist-menu hidden" id="playlistMenu"></div>
+    </div>
 </header>
 
 <main class="stage">
@@ -1517,18 +1594,80 @@ function playPopSound() {
     } catch (_) {}
 }
 
+const songs = [
+    { title: 'साज ह्यो तुझा', emoji: '💖', src: 'saj hyo tuza lyrics _ baban _ lyrics love music marathi.mp3' },
+    { title: 'कधी तू', emoji: '🌸', src: 'Kadhi Tu Song with Lyrics _ Mumbai Pune Mumbai _ Superhit Marathi Song _ Swapnil Joshi, Mukta Barve.mp3' },
+    { title: 'वारुण', emoji: '✨', src: 'vaaroon-anand-bhaskar-mirzapur-lyrics_rHjE3Mfp.mp3' }
+];
+let currentSongIndex = 0;
+
+function renderPlaylistMenu() {
+    const menu = document.getElementById('playlistMenu');
+    menu.innerHTML = '';
+    songs.forEach((song, idx) => {
+        const item = document.createElement('button');
+        item.className = 'playlist-item' + (idx === currentSongIndex ? ' active' : '');
+        item.innerHTML = `<span>${song.emoji} ${song.title}</span><span>${idx === currentSongIndex ? '💿' : ''}</span>`;
+        item.onclick = (e) => {
+            e.stopPropagation();
+            selectSong(idx);
+        };
+        menu.appendChild(item);
+    });
+}
+renderPlaylistMenu();
+
+function togglePlaylistMenu(e) {
+    e.stopPropagation();
+    const menu = document.getElementById('playlistMenu');
+    menu.classList.toggle('hidden');
+}
+
+document.addEventListener('click', (e) => {
+    const controls = document.getElementById('musicControls');
+    if (controls && !controls.contains(e.target)) {
+        document.getElementById('playlistMenu').classList.add('hidden');
+    }
+});
+
+function selectSong(idx) {
+    currentSongIndex = idx;
+    const song = songs[idx];
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+    const icon = document.getElementById('musicIcon');
+    const label = document.getElementById('musicLabel');
+
+    audio.src = song.src;
+    label.textContent = song.title;
+    renderPlaylistMenu();
+    document.getElementById('playlistMenu').classList.add('hidden');
+
+    audio.volume = 0.75;
+    audio.play().then(() => {
+        musicPlaying = true;
+        btn.classList.add('playing');
+        icon.textContent = '💿';
+    }).catch(() => {
+        musicPlaying = false;
+        btn.classList.remove('playing');
+        icon.textContent = '🎵';
+    });
+}
+
 function toggleMusic() {
     const audio = document.getElementById('bgMusic');
     const btn = document.getElementById('musicBtn');
     const icon = document.getElementById('musicIcon');
     const label = document.getElementById('musicLabel');
+    const song = songs[currentSongIndex];
 
     if (musicPlaying) {
         musicPlaying = false;
         audio.pause();
         btn.classList.remove('playing');
         icon.textContent = '🎵';
-        label.textContent = 'वारुण';
+        label.textContent = song.title;
         return;
     }
 
@@ -1537,7 +1676,7 @@ function toggleMusic() {
         musicPlaying = true;
         btn.classList.add('playing');
         icon.textContent = '💿';
-        label.textContent = 'वारुण';
+        label.textContent = song.title;
     }).catch(() => {
         icon.textContent = '🎵';
     });
