@@ -1882,6 +1882,28 @@
             } catch (_) { }
         }
 
+        let fadeRaf = null;
+
+        function fadeAudio(audio, targetVol, durationMs, onDone) {
+            cancelAnimationFrame(fadeRaf);
+            const startVol = audio.volume;
+            const startTime = performance.now();
+
+            function step(now) {
+                const t = Math.min((now - startTime) / durationMs, 1);
+                const eased = t * (2 - t);
+                audio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * eased));
+                if (t < 1) {
+                    fadeRaf = requestAnimationFrame(step);
+                } else {
+                    fadeRaf = null;
+                    if (onDone) onDone();
+                }
+            }
+
+            fadeRaf = requestAnimationFrame(step);
+        }
+
         function toggleMusic() {
             const audio = document.getElementById('bgMusic');
             const btn = document.getElementById('musicBtn');
@@ -1889,17 +1911,20 @@
 
             if (musicPlaying) {
                 musicPlaying = false;
-                audio.pause();
                 btn.classList.remove('playing');
                 icon.textContent = '🎵';
+                fadeAudio(audio, 0, 450, () => {
+                    if (!musicPlaying) audio.pause();
+                });
                 return;
             }
 
-            audio.volume = 0.75;
+            audio.volume = 0;
             audio.play().then(() => {
                 musicPlaying = true;
                 btn.classList.add('playing');
                 icon.textContent = '💿';
+                fadeAudio(audio, 0.75, 1800);
             }).catch(() => {
                 icon.textContent = '🎵';
             });
